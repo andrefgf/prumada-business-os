@@ -1,0 +1,27 @@
+# --- Secrets ---
+.env
+*.pem
+*.key
+config.local.yaml
+
+# --- Private business data (keep the framework public, the pipeline private) ---
+private/
+crm/companies.csv
+crm/leads.csv
+crm/pipeline.csv
+crm/contacts_private/
+outreach/proposals/sent/
+notes_private/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Automation output ---
+automation/**/output/
+automation/**/*.db
+*.log
+
+# --- 

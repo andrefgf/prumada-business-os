@@ -1,0 +1,3 @@
+company,website,category,segment,hq_region,funding_stage,funding_last_24mo,est_engineers,github_org,github_active_30d,wallet_stack,x_handle,fit_score,signal_score,total_score,band,status,last_signal,last_signal_date,last_contact_date,owner_notes
+Example DeFi Co,https://example-defi.xyz,DeFi lending frontend,A,EU,Series A,yes,25,example-defi,unknown,"wagmi,viem,walletconnect",@exampledefi,,,,,new,,,,Rename this file to companies.csv and replace with real targets
+Example Wallet SDK,https://example-sdk.dev,Embedded wallet infra,B,US,Seed,yes,12,example-sdk,unknown,own SDK,@examplesdk,,,,,new,,,,Scores are computed by automation/lead-scorer - leave blank
