@@ -4,7 +4,8 @@ Services → open-source tools → product. Each stage funds and markets the nex
 
 ## Now (months 0–3): Services + the proof asset
 
-- **defi-wallet-e2e** stays the flagship: keep it green, ship the roadmap items in its README (Foundry fork suite, liquidation scenario, upstream the MetaMask bug report — that bug report is a marketing event in itself).
+- **defi-wallet-e2e** stays the flagship: keep it green, ship the roadmap items in its README (Foundry fork suite, liquidation scenario).
+- ✅ **MetaMask bug report filed upstream** (2026-07-17): https://github.com/MetaMask/metamask-extension/issues/44598 — link it in outreach and Post 3.
 - Deliver Audits and first Build. Extract every reusable piece into internal libraries as we go.
 
 ## Next (months 3–9): Open-source tooling (inbound engines)

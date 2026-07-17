@@ -41,6 +41,7 @@ Full catalog + working replacements: github.com/andrefgf/defi-wallet-e2e
 ---
 
 ## Post 3 — The control experiment
+*(Close with the upstream report: https://github.com/MetaMask/metamask-extension/issues/44598 — "Reported upstream; issue #44598." It's the payoff line.)*
 
 The faucet said "Transaction failed." Everyone's instinct: the contract reverted. The chain's congested. The RPC is flaky.
 
