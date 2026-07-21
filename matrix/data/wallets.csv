@@ -1,0 +1,5 @@
+wallet,rdns_eip6963,legacy_window_ethereum_flag,announced,source_date
+MetaMask,io.metamask,isMetaMask=true,synchronous,2026-07-21
+OneKey,so.onekey.app.wallet,isMetaMask=true AND isOneKey=true,synchronous,2026-07-21
+Phantom,app.phantom,(injects aggressively),synchronous,2026-07-21
+Brave Wallet,com.brave.wallet,isBraveWallet=true,synchronous,2026-07-21

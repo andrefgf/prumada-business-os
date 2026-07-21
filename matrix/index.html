@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wallet Compatibility Matrix — Prumada</title>
+<style>
+  :root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#e5e5e5;--pass:#1a7f37;--fail:#cf222e;--blk:#9a6700;--pend:#8c959f;--card:#fafafa}
+  *{box-sizing:border-box}body{font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);margin:0;padding:32px;max-width:900px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 4px}h2{font-size:15px;font-weight:600;margin:32px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+  h3{font-size:15px;margin:20px 0 6px}.src{font-weight:400;font-size:12px;color:var(--mut);margin-left:8px}
+  .lede{color:var(--mut);margin:0 0 8px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+  table{border-collapse:collapse;width:100%;margin:4px 0}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);font-weight:600}
+  .grid td{text-align:center}.grid .flow{text-align:left;color:var(--mut)}
+  .b{display:inline-block;min-width:20px;font-weight:700}.b.pass{color:var(--pass)}.b.fail{color:var(--fail)}.b.blk{color:var(--blk)}.b.pend{color:var(--pend)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:8px 0}
+  .count{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;display:inline-block;font-size:13px}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+</style></head><body>
+<h1>Wallet Compatibility Matrix</h1>
+<p class="lede">Which wallets actually work with which dApps — tested with real wallets, no mocks. Every failing cell will carry video evidence. Vendors get right of reply before publication.</p>
+<p class="count"><strong>80</strong> cells planned · 0 pass · 0 fail · 80 pending · <strong>not yet published</strong></p>
+
+<h2>Wallet identity reference &nbsp;<span class="lede" style="font-weight:400">— verified 2026-07-21, four extensions installed together</span></h2>
+<p class="lede">The one surface already measured. Note OneKey: honest over EIP-6963, but impersonates MetaMask on the legacy <span class="mono">window.ethereum</span> flag. The two identity surfaces disagree; only <span class="mono">rdns</span> is trustworthy.</p>
+
+  <table class="ident">
+    <thead><tr><th>wallet</th><th>EIP-6963 rdns</th><th>window.ethereum flag</th><th>announced</th></tr></thead>
+    <tbody><tr>
+      <td>MetaMask</td><td class="mono">io.metamask</td>
+      <td class="mono">isMetaMask=true</td><td>synchronous</td></tr><tr>
+      <td>OneKey</td><td class="mono">so.onekey.app.wallet</td>
+      <td class="mono">isMetaMask=true AND isOneKey=true</td><td>synchronous</td></tr><tr>
+      <td>Phantom</td><td class="mono">app.phantom</td>
+      <td class="mono">(injects aggressively)</td><td>synchronous</td></tr><tr>
+      <td>Brave Wallet</td><td class="mono">com.brave.wallet</td>
+      <td class="mono">isBraveWallet=true</td><td>synchronous</td></tr></tbody>
+  </table>
+
+<h2>The grid</h2>
+<div class="legend"><span>✓ pass</span><span>✕ fail</span><span>‖ blocked</span><span>· pending</span></div>
+
+  <h3>Aave <a href="https://aave.com" class="src">aave.com</a></h3>
+  <table class="grid">
+    <thead><tr><th>flow</th><th>MetaMask</th><th>Rabby</th><th>OneKey</th><th>Phantom</th></tr></thead>
+    <tbody><tr><td class="flow">connect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">sign</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reconnect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reject</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr></tbody>
+  </table>
+  <h3>Uniswap <a href="https://app.uniswap.org" class="src">app.uniswap.org</a></h3>
+  <table class="grid">
+    <thead><tr><th>flow</th><th>MetaMask</th><th>Rabby</th><th>OneKey</th><th>Phantom</th></tr></thead>
+    <tbody><tr><td class="flow">connect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">sign</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reconnect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reject</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr></tbody>
+  </table>
+  <h3>Curve <a href="https://curve.finance" class="src">curve.finance</a></h3>
+  <table class="grid">
+    <thead><tr><th>flow</th><th>MetaMask</th><th>Rabby</th><th>OneKey</th><th>Phantom</th></tr></thead>
+    <tbody><tr><td class="flow">connect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">sign</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reconnect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reject</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr></tbody>
+  </table>
+  <h3>Aerodrome <a href="https://aerodrome.finance" class="src">aerodrome.finance</a></h3>
+  <table class="grid">
+    <thead><tr><th>flow</th><th>MetaMask</th><th>Rabby</th><th>OneKey</th><th>Phantom</th></tr></thead>
+    <tbody><tr><td class="flow">connect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">sign</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reconnect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reject</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr></tbody>
+  </table>
+  <h3>AppKit demo <a href="https://appkit-web-examples-javascript-ethers.reown.com" class="src">appkit-web-examples-javascript-ethers.reown.com</a></h3>
+  <table class="grid">
+    <thead><tr><th>flow</th><th>MetaMask</th><th>Rabby</th><th>OneKey</th><th>Phantom</th></tr></thead>
+    <tbody><tr><td class="flow">connect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">sign</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reconnect</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr><tr><td class="flow">reject</td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td><td><span class="b pend" title="pending">·</span></td></tr></tbody>
+  </table>
+
+<footer>
+  Generated by <span class="mono">matrix/build.mjs</span> from <span class="mono">data/results.csv</span>. Rebuild after every test run.<br>
+  dApps chosen for connector-stack diversity, not for any commercial relationship. Rejection is a first-class flow: it's where mocked providers diverge most from real ones, and where users lose gas.
+</footer>
+</body></html>
