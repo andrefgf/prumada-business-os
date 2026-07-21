@@ -1,12 +1,16 @@
 # 04 — Services (Productized)
 
-Three packages. Fixed scope, fixed price, clear deliverable. Custom work only above the day-rate floor (see `private/05_Pricing.md`, local only).
+Three packages. Fixed scope, fixed price, clear deliverable. Custom work only above the day-rate floor.
+
+> **Pricing is quoted directly, not published.** Figures live in `private/05_Pricing.md` (local only). Published rates anchor the conversation before value is established, and a published discount rate means nobody ever pays the standard one.
 
 ---
 
-## Package 1 — Wallet Flow Audit  *(the foot in the door)*
+## Package 1 — Wallet-Layer Audit  *(the foot in the door)*
 
-**Promise:** In two weeks, know exactly where your wallet-driven flows break — with reproducible evidence, not opinions.
+**Promise:** Know exactly where your wallet-driven flows break — with reproducible evidence, not opinions.
+
+**The frame:** this sits beside the smart-contract audit you already budget for, and covers the layer that audit doesn't reach — the one that builds, signs and submits the transaction. See `02_Positioning.md` for why the word matters.
 
 **What happens:**
 1. We map every wallet-driven flow in your dApp (connect, network switch, each transaction type, failure paths).
@@ -14,14 +18,26 @@ Three packages. Fixed scope, fixed price, clear deliverable. Custom work only ab
 3. We attack the negative cases: rejected signatures, wrong network, over-sized amounts, security-scanner interference, popup races.
 
 **Deliverables:**
+- **Video evidence of every failure** — recorded, reproducible, with exact conditions. Not a PDF of opinions.
 - Findings report: every defect with severity, reproduction steps, and a Playwright trace
 - Risk map: which flows can cost users gas or funds today
 - Test-strategy blueprint: what an honest E2E suite for your dApp looks like, effort-estimated
+- **You keep the harness.** It runs in your CI after we leave.
 - 30-min readout call
 
-**Duration:** 2 weeks · **Effort:** ~30–40 hrs · **Price:** [redacted] fixed (founding-client rate [redacted] max 3 clients, named case study required)
+**Duration:** 2 weeks · **Effort:** ~30–40 hrs · **Price:** quoted directly (founding-client terms available for the first three clients, in exchange for a named case study)
 
-**Why it exists:** small enough to buy without procurement; the blueprint sells Package 2.
+### The guarantee — first three clients
+
+> **If we don't find something that changes what you ship, you don't pay.**
+
+Not a discount and not desperation — a calculated bet on a hit rate that is currently 4 out of 4. Every codebase examined in the first week of prospecting had a real, demonstrable gap in wallet-layer coverage.
+
+It exists because the obstacle to a first sale is never the price. It is that nobody has bought before and there is no reference to point at. The guarantee removes the buyer's entire risk, and the resulting case study is worth more than the fee.
+
+**Retire this once two named references exist.**
+
+**Why the package exists:** small enough to buy without procurement; the blueprint sells Package 2.
 
 ---
 
@@ -37,7 +53,7 @@ Three packages. Fixed scope, fixed price, clear deliverable. Custom work only ab
 - CI pipeline (GitHub Actions), trace + screenshot reporting, preflight balance checks
 - Handover: docs + 2 pairing sessions with your team
 
-**Duration:** 4–8 weeks (part-time delivery) · **Price:** [redacted] fixed after Audit scoping. Audit fee credited if booked within 60 days.
+**Duration:** 4–8 weeks (part-time delivery) · **Price:** fixed, quoted after Audit scoping. Audit fee credited if booked within 60 days.
 
 ---
 
@@ -52,7 +68,7 @@ Three packages. Fixed scope, fixed price, clear deliverable. Custom work only ab
 - Release-gate runs on demand (pre-deploy)
 - Monthly quality report
 
-**Price:** [redacted]/mo (suite we built) · [redacted]/mo (suite we didn't build — 2-week onboarding audit required) · 3-month minimum
+**Price:** quoted monthly; a higher band applies to a suite we didn't build (2-week onboarding audit required) · 3-month minimum
 
 **Capacity note (solo, side project):** max 3 concurrent retainers + 1 build. That's the healthy ceiling — see `private/14_Financial_Model.md` (local only).
 
@@ -60,7 +76,7 @@ Three packages. Fixed scope, fixed price, clear deliverable. Custom work only ab
 
 ## Segment-B variant — SDK Integration Assurance (for wallet-infra companies)
 
-Continuous verification that *their* SDK works inside real dApps: we maintain a matrix of reference integrations (React/Next/mobile web × chains × auth methods) and run it against every SDK release. Priced as retainer [redacted]. One client here = flagship.
+Continuous verification that *their* SDK works inside real dApps: we maintain a matrix of reference integrations (React/Next/mobile web × chains × auth methods) and run it against every SDK release. Priced as a retainer at the top band. One client here = flagship.
 
 ---
 

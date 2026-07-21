@@ -26,7 +26,7 @@ Everything below is doable at ~10 hrs/week. Order matters.
 ## Week 4 — First conversations
 - [ ] 10 new sequences (automation-picked)
 - [ ] Any reply → discovery call per `docs/06_Sales_Playbook.md`
-- [ ] Founding-client offer live: Audit at [redacted] for the first 3, case study required
+- [ ] Founding-client offer live: Audit at founding-client rate for the first 3, case study required (rate in `private/05_Pricing.md`)
 - [ ] Friday: fill the Weekly scorecard in `docs/12_KPIs.md` for the first time; adjust
 
 ## The only goal for month 1

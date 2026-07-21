@@ -23,10 +23,24 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from common import (WALLET_KEYWORDS, append_signals, github_headers,
-                    read_companies, write_companies)
+from common import (WALLET_KEYWORDS, append_signals, github_headers, infer_platform,
+                    is_noise, read_companies, top_paths, write_companies)
 
 API = "https://api.github.com"
+
+
+def commit_paths(org: str, repo: str, sha: str) -> list[str]:
+    """Changed file paths for a commit.
+
+    One extra API call, made only for commits that already matched a wallet
+    keyword — so a handful per run, not one per commit. Worth it: the paths
+    are what stop us describing a mobile Maestro suite as browser-extension
+    work, or a contract read path as a signing flow.
+    """
+    detail = get(f"{API}/repos/{org}/{repo}/commits/{sha}")
+    if not isinstance(detail, dict):
+        return []
+    return [f.get("filename", "") for f in (detail.get("files") or [])]
 
 
 def get(url: str, **params) -> dict | list | None:
@@ -65,8 +79,12 @@ def check_org(org: str) -> tuple[bool, list[dict]]:
             continue
         for c in commits:
             msg = (c.get("commit", {}).get("message") or "").lower().split("\n")[0]
+            author_login = (c.get("author") or {}).get("login")
+            if is_noise(msg, author_login):
+                continue  # dependabot bump / docs / release chore — not a signal
             hit = next((kw for kw in WALLET_KEYWORDS if kw in msg), None)
             if hit:
+                paths = commit_paths(org, repo["name"], c.get("sha", ""))
                 signals.append({
                     "date": c["commit"]["author"]["date"][:10],
                     "company": "",  # filled by caller
@@ -74,6 +92,10 @@ def check_org(org: str) -> tuple[bool, list[dict]]:
                     "detail": f"{repo['name']}: {msg[:100]} [kw:{hit}]",
                     "url": c.get("html_url", ""),
                     "source": "github-monitor",
+                    "paths": top_paths(paths),
+                    "platform": infer_platform(paths),
+                    # Never "yes" from automation. A human opens the diff first.
+                    "verified": "no",
                 })
                 break  # one wallet signal per repo is enough
         time.sleep(0.3)

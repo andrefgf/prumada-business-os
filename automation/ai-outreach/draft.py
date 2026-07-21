@@ -10,7 +10,7 @@ Drafts land in automation/output/drafts/ — ALWAYS review and humanize before
 sending. Nothing is ever sent automatically; that's a feature, not a gap.
 
 Usage:
-  python draft.py --company "Openfort" --channel linkedin
+  python draft.py --company "Acme Protocol" --channel linkedin
   python draft.py --company "Aave Labs" --channel email --ai
 """
 import argparse

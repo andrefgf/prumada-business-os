@@ -2,15 +2,47 @@
 
 ## Positioning statement
 
-**For** Web3 teams whose users sign real transactions, **Prumada** is the QA specialist that tests wallet-driven flows **against real wallets and real chains — no mocks** — so that a UI bug never costs a user funds. **Unlike** generalist QA agencies with a "blockchain page", we do only this, we've published the hardest parts open-source, and you can read our test suites before you hire us.
+**For** Web3 teams whose users sign real transactions, **Prumada** runs **wallet-layer audits** — driving real wallets against real chains, with no mocks — so that a frontend bug never costs a user funds. **Unlike** generalist QA agencies with a "blockchain page", we do only this, we've published the hardest parts open-source, and you can read our test suites before you hire us.
 
 ## The category we occupy
 
-Not "QA services". Not "blockchain testing". The category is:
+Not "QA services". Not "blockchain testing". Not, in fact, QA at all. The category is:
 
-> **Wallet-flow assurance** — proving that connect, sign, transact, and settle actually work for real users, with assertions read back from the chain.
+> **Wallet-layer audit** — the same rigour your contracts already receive, applied to the layer that actually builds, signs and submits the transaction.
 
-Owning a micro-category beats competing in a big one. Every competitor says "Web3 QA". Nobody says "we test the wallet popup layer, which is where your suite gave up and started mocking."
+Owning a micro-category beats competing in a big one. Every competitor says "Web3 QA". Nobody says "we audit the wallet layer, which is where your suite gave up and started mocking."
+
+## Why "audit" and not "QA" — the asymmetry the whole business rests on
+
+This is a deliberate choice of word, and it is the most important sentence in this document.
+
+| | Smart-contract audit | Frontend / wallet testing |
+|---|---|---|
+| Budget line | **Exists. Normalised. Six figures.** | Does not exist |
+| Board-legible | Yes — effectively required to launch | No |
+| Who signs it off | CTO or founder, without hesitation | Nobody, because it isn't a line item |
+| Where users actually lose money | Rarely | **Routinely** |
+
+Teams pay six figures to audit code that, in the overwhelming majority of cases, works. They pay nothing to test the layer where users actually connect, sign, get confused, lose gas and churn. That asymmetry is the entire opportunity.
+
+"QA" reads as headcount, which is the hardest thing in the world to sell to a team that isn't hiring. "Audit" carries an existing budget, an existing procurement path, and an existing expectation of fixed scope, fixed price and a written report. The work is identical. The word decides whether there is money behind it.
+
+**The pitch is one sentence:**
+
+> *"You audited the contract. The contract isn't where your users are losing money — the wallet layer is, and nobody has looked at it."*
+
+## Who buys, and who merely agrees
+
+A distinction worth being disciplined about, because getting it wrong burns months.
+
+| Role | Who | Reality |
+|---|---|---|
+| **Champion** | QA / SDET / test engineer | Feels the pain daily. Validates the technical claim instantly. Has the ear of the buyer. **Has no budget and cannot sign.** |
+| **Economic buyer** | Head of Engineering, VP Eng, CTO, founder | Controls the spend. Does not feel the pain directly. Needs the champion's validation before acting. |
+
+Champions are reached free, at scale, on GitHub and LinkedIn — they accept peers. Buyers are reached *through* champions. Every champion conversation should eventually arrive, unforced, at: **"Who owns the wallet layer end to end here?"**
+
+Selling to a champion feels like progress and produces nothing. Reaching a buyer without one produces a cold pitch that gets ignored. Both are needed, in that order.
 
 ## The enemy (what we position against)
 

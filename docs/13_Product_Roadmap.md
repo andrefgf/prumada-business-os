@@ -22,7 +22,7 @@ Ordered by leverage:
 - Client defines critical flows (or we onboard them via a Build).
 - We run them nightly/on-release against real wallet extensions on real chains (testnet + mainnet-fork).
 - Dashboard + Slack/PagerDuty alerts with Playwright traces attached.
-- Pricing hypothesis: [redacted] self-serve, [redacted]+/mo with SLA — undercuts our own retainer for standardized cases, scales past solo capacity.
+- Pricing hypothesis: a self-serve tier well below the retainer, with a higher SLA tier — undercuts our own retainer for standardized cases, scales past solo capacity. Figures in `private/05_Pricing.md`.
 
 **Validation gates before writing SaaS code:**
 - [ ] ≥ 3 retainer clients effectively paying for the manual version

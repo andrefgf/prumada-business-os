@@ -26,7 +26,7 @@ One page, updated every Friday. If a number can't be filled in 5 minutes from `c
 | Audits sold | 1 | 1–2 | 1–2 |
 | Builds sold | 0 | 0.5 | 1 |
 | Active retainers | 0 | 1 | 2–3 |
-| Revenue | see private/14_Financial_Model.md | — | — |
+| Revenue | see `private/14_Financial_Model.md` | — | — |
 | Inbound leads | 0–1 | 2–4 | 5+ |
 | GitHub stars (defi-wallet-e2e) | +20 | +50/mo | — |
 | Newsletter/followers growth | baseline | +10%/mo | +10%/mo |
@@ -44,7 +44,7 @@ touch → reply 20% · reply → call 40% · call → proposal 60% · proposal �
 
 ## Kill / double-down criteria (review at month 6)
 
-- **Double-down** (consider going full-time): ≥ [redacted]/mo for 2 consecutive months, ≥ 1 retainer, inbound ≥ 2/mo.
+- **Double-down** (consider going full-time): sustained monthly revenue above the threshold in `private/14_Financial_Model.md` for 2 consecutive months, ≥ 1 retainer, inbound ≥ 2/mo.
 - **Persevere:** ≥ 2 paying clients, funnel conversions within 50% of assumptions.
-- **Pivot the offer** (not the niche): audits sell but builds don't → productize harder; builds sell but audits don't → drop the audit to [redacted] as pure wedge.
+- **Pivot the offer** (not the niche): audits sell but builds don't → productize harder; builds sell but audits don't → drop the audit price to a pure wedge (figure in `private/05_Pricing.md`).
 - **Kill signals:** 200+ signal-based touches with <5% reply, or 10+ discovery calls with zero "we have this pain" confirmations.

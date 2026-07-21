@@ -56,6 +56,51 @@ def signal_score(company: str, signals: list[dict]) -> tuple[int, str, str]:
     return min(int(round(total)), 50), last_detail, last_date
 
 
+ACQUIRED_MARKERS = ("acquired", "acqui-hire", "absorbed by")
+
+
+def event_score(c: dict) -> tuple[int, str]:
+    """Time-sensitive corporate facts. Range −20..+20, added to the total.
+
+    Deliberately separate from fit. Fit answers "are they the right shape and
+    can they pay" — a slow-moving structural question. This answers "is now
+    the moment", which is not structural at all.
+
+    Why it had to exist: fit_score caps at 50 and awards a flat +10 for
+    "funded at all", so a nine-figure round closed last month and a small
+    seed from three years ago score identically. Any company already at the
+    cap has nowhere for a fresh raise to register, and the largest raises
+    land on exactly the companies most likely to be at the cap already.
+
+    The negative half matters just as much. An acquired company keeps every
+    structural marker that made it attractive — headcount, stack, shipping
+    cadence — while the thing that actually decides a small engagement, the
+    length of the approval chain, changes completely. Nothing in fit_score
+    can see that, so acquisitions have to be priced in explicitly.
+    """
+    stage = (c.get("funding_stage") or "").lower()
+    status = (c.get("status") or "").lower()
+    if any(m in stage or m in status for m in ACQUIRED_MARKERS):
+        return -15, "acquired — expect procurement, not a fast yes"
+
+    weeks = weeks_since(c.get("funding_date") or "")
+    if weeks >= 900:  # unparseable / absent
+        return 0, ""
+
+    try:
+        musd = float(c.get("funding_amount_musd") or 0)
+    except ValueError:
+        musd = 0.0
+
+    base = 18 if musd >= 50 else 12 if musd >= 10 else 8
+    months = weeks / 4.35
+    if months <= 6:
+        return base, f"raised ${musd:g}M ~{months:.0f}mo ago — capital is fresh"
+    if months <= 18:
+        return round(base / 2), f"raised ${musd:g}M ~{months:.0f}mo ago — still spending"
+    return 0, ""
+
+
 def band(score: int) -> str:
     if score >= 80:
         return "hot"
@@ -81,21 +126,25 @@ def main() -> None:
             continue
         f = fit_score(c)
         s, detail, sdate = signal_score(c["company"], signals)
+        e, why = event_score(c)
         c["fit_score"], c["signal_score"] = str(f), str(s)
-        c["total_score"] = str(f + s)
-        c["band"] = band(f + s)
+        c["event_score"], c["event_reason"] = str(e), why
+        c["total_score"] = str(f + s + e)
+        c["band"] = band(f + s + e)
         if detail:
             c["last_signal"], c["last_signal_date"] = detail, sdate
 
     write_companies(companies)
 
     ranked = sorted(companies, key=lambda c: int(c.get("total_score") or 0), reverse=True)
-    print(f"{'#':>2}  {'Company':<28} {'Seg':<4} {'Fit':>3} {'Sig':>3} {'Tot':>3}  Band   Last signal")
-    print("-" * 100)
+    print(f"{'#':>2}  {'Company':<24} {'Seg':<4} {'Fit':>3} {'Sig':>3} {'Evt':>4} {'Tot':>3}  "
+          f"Band   Why now / last signal")
+    print("-" * 118)
     for i, c in enumerate(ranked[: args.top], 1):
-        print(f"{i:>2}  {c['company'][:28]:<28} {c.get('segment',''):<4} "
-              f"{c['fit_score']:>3} {c['signal_score']:>3} {c['total_score']:>3}  "
-              f"{c['band']:<6} {(c.get('last_signal') or '')[:40]}")
+        note = c.get("event_reason") or (c.get("last_signal") or "")
+        print(f"{i:>2}  {c['company'][:24]:<24} {c.get('segment',''):<4} "
+              f"{c['fit_score']:>3} {c['signal_score']:>3} {c.get('event_score','0'):>4} "
+              f"{c['total_score']:>3}  {c['band']:<6} {note[:44]}")
     n_action = sum(1 for c in companies if int(c.get("total_score") or 0) >= 60)
     print(f"\n{n_action} companies at/above the contact threshold (60). "
           f"Scores written back to crm/companies.csv.")

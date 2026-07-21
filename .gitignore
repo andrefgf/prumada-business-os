@@ -5,13 +5,34 @@
 config.local.yaml
 
 # --- Private business data (keep the framework public, the pipeline private) ---
+#
+# DENY BY DEFAULT. This was previously an allow-list of specific filenames,
+# which meant every newly created file under crm/ or outreach/ was public
+# until someone remembered to come back and add it here. That is backwards:
+# the cost of forgetting is unrecoverable, and it only takes one `git add .`.
+#
+# The principle is unchanged — the framework is public, the pipeline is not.
+# Only the default has changed. To publish something new under these
+# directories, add an explicit `!` line: a deliberate act, not an oversight.
+
 private/
-crm/companies.csv
-crm/leads.csv
-crm/pipeline.csv
-crm/contacts_private/
-outreach/proposals/sent/
 notes_private/
+
+crm/**
+!crm/*/
+!crm/README.md
+!crm/schema.md
+
+outreach/**
+!outreach/*/
+!outreach/email/sequences.md
+!outreach/followups/nurture.md
+!outreach/linkedin/sequences.md
+!outreach/proposals/proposal_template.md
+
+# --- History-rewrite scratch (never commit; contains the strings being removed) ---
+rewrite-replacements.txt
+HISTORY_REWRITE_RUNBOOK.md
 
 # --- Python ---
 __pycache__/

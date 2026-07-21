@@ -28,7 +28,7 @@
 3. **Credibility drop (5')** — one story, not a pitch: the Synpress 13.13.1 broadcast bug and the viem control experiment. Engineers lean in here.
 4. **Fit check (5')** — flows in scope, wallets supported, chains, CI setup, timeline, "who besides you cares about this?"
 5. **Close (5')** — one of:
-   - Clear fit → "The right first step is the two-week Audit. [redacted] fixed, report + blueprint. I can start [date]."
+   - Clear fit → "The right first step is the two-week Wallet-Layer Audit. Fixed price, report + blueprint, and you keep the harness. I can start [date]." (Quote the figure verbally — see `private/05_Pricing.md`.)
    - Unclear → "I'll send a one-pager and a 3-bullet risk hypothesis for your stack by Friday."
    - No fit → say so, refer out, ask who else is fighting wallet tests.
 
@@ -36,7 +36,7 @@
 
 ## Qualification (BANT, honest version)
 
-- **Budget:** funded ≤24mo or revenue? If they flinch at [redacted] disqualify.
+- **Budget:** funded ≤24mo or revenue? If they flinch at the Audit fee, disqualify.
 - **Authority:** talking to Owner or Champion? Champion → "who signs?" and get them on call 2.
 - **Need:** real users signing transactions + something recently changed (the signal).
 - **Timing:** shipping something wallet-touching this quarter? If not → nurture list.
