@@ -41,7 +41,22 @@ const cell = (dapp, wallet, flow) =>
 const badge = r => {
   const map = { pass: 'pass', fail: 'fail', blocked: 'blk', pending: 'pend', 'n/a': 'na' }
   const label = { pass: '✓', fail: '✕', blocked: '‖', pending: '·', 'n/a': '' }
-  return `<span class="b ${map[r.result] || 'na'}" title="${esc(r.result)}${r.notes ? ' — ' + esc(r.notes) : ''}">${label[r.result] ?? '·'}</span>`
+
+  // The tooltip carries enough to judge the cell without leaving the page:
+  // the verdict, WHICH chain and WHEN it was measured, then the note.
+  const meta = [r.chain, r.tested_at].filter(Boolean).join(' · ')
+  const title = [esc(r.result), meta && esc(meta), r.notes && esc(r.notes)]
+    .filter(Boolean)
+    .join(' — ')
+  const span = `<span class="b ${map[r.result] || 'na'}" title="${title}">${label[r.result] ?? '·'}</span>`
+
+  // A cell nobody can verify is just an opinion in a table. Every measured cell
+  // links out to the CI run that produced it, so a vendor who disputes a result
+  // can go straight to the evidence rather than taking our word for it. This is
+  // the whole reason the matrix is worth publishing at all.
+  return r.evidence_url
+    ? `<a class="ev" href="${esc(r.evidence_url)}" target="_blank" rel="noopener noreferrer">${span}</a>`
+    : span
 }
 
 const grids = dapps.map(([dapp, url]) => `
@@ -72,16 +87,18 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
   th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);font-weight:600}
   .grid td{text-align:center}.grid .flow{text-align:left;color:var(--mut)}
   .b{display:inline-block;min-width:20px;font-weight:700}.b.pass{color:var(--pass)}.b.fail{color:var(--fail)}.b.blk{color:var(--blk)}.b.pend{color:var(--pend)}
+  .ev{text-decoration:none;border-bottom:1px dotted var(--mut)}.ev:hover{border-bottom-style:solid}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:8px 0}
   .count{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;display:inline-block;font-size:13px}
   footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
 </style></head><body>
 <h1>Wallet Compatibility Matrix</h1>
-<p class="lede">Which wallets actually work with which dApps — tested with real wallets, no mocks. Every failing cell will carry video evidence. Vendors get right of reply before publication.</p>
+<p class="lede">Which wallets actually work with which dApps — tested with real wallets, no mocks. Every measured cell links to the CI run that produced it, and hovering a cell shows the chain, the date and what was asserted. Vendors get right of reply before publication.</p>
 <p class="count"><strong>${results.length}</strong> cells planned · ${counts.pass || 0} pass · ${counts.fail || 0} fail · ${counts.pending || 0} pending · <strong>not yet published</strong></p>
 
-<h2>Wallet identity reference &nbsp;<span class="lede" style="font-weight:400">— verified 2026-07-21, four extensions installed together</span></h2>
-<p class="lede">The one surface already measured. Note OneKey: honest over EIP-6963, but impersonates MetaMask on the legacy <span class="mono">window.ethereum</span> flag. The two identity surfaces disagree; only <span class="mono">rdns</span> is trustworthy.</p>
+<h2>Wallet identity reference &nbsp;<span class="lede" style="font-weight:400">— verified 2026-07-26, five extensions installed together</span></h2>
+<p class="lede">All five announce synchronously over EIP-6963, each with a distinct, honest <span class="mono">rdns</span>. The legacy <span class="mono">window.ethereum</span> slot tells a different story: on 2026-07-26 it reported <span class="mono">isMetaMask=true</span> <em>and</em> <span class="mono">isRabby=true</span> at once, with no <span class="mono">providers</span> array to disambiguate.</p>
+<p class="lede"><strong>The same machine gave a different answer five days earlier.</strong> On 2026-07-21, before Rabby was installed, that slot reported <span class="mono">isMetaMask=true</span> and <span class="mono">isOneKey=true</span>. Nothing about the user changed — installing one more extension changed who owns the global. Two separate vendors have now been observed claiming to be MetaMask there. A dApp that detects wallets via <span class="mono">window.ethereum.isMetaMask</span> is reading a value that depends on install order, not on the user's choice; only <span class="mono">rdns</span> is trustworthy.</p>
 ${walletTable}
 
 <h2>The grid</h2>

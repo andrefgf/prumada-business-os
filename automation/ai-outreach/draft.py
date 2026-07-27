@@ -24,40 +24,67 @@ from common import OUTPUT, read_companies, read_signals
 
 REPO = "https://github.com/andrefgf/defi-wallet-e2e"
 
+# Templates are SCAFFOLDS, not messages. They assemble a warm frame and a safe
+# question; the substance has to be a real observation you can reproduce. That
+# split is deliberate — a tool that generates technical claims will eventually
+# generate a wrong one, and a wrong public claim costs more than the outreach
+# is worth. See private/16_Writing_Voice.md for the voice rules these encode.
 TEMPLATES = {
-    "linkedin": """Hi {first_name} — saw {signal_ref}.
+    "linkedin": """Hey {first_name}, hope things are good over there.
 
-That kind of change is exactly where wallet-flow tests break silently (popup
-races, network-switch paths, the approve+action double transaction). Curious:
-is your E2E suite driving a real wallet, or mocking window.ethereum?
+Bit of a random question, but you're probably the right person to ask. I saw
+{signal_ref}.
 
-Not selling anything in this message — I published how we test the full
-lending lifecycle against a real MetaMask here if useful: {repo}""",
-    "email": """Subject: {signal_short} — one question
+[YOUR OBSERVATION — one thing you actually reproduced in your own harness that
+touches the same surface. Something you could show them. NOT a claim about
+their code.]
+
+Have you run into anything like that, or does it just not come up for you? I
+honestly can't tell yet how much of it is specific to my setup.""",
+    "email": """Subject: {signal_short}
 
 Hi {first_name},
 
-Saw {signal_ref}.
+Saw {signal_ref}, which is what prompted this.
 
-One question: when that shipped, did anything verify the wallet flow
-end-to-end with a real wallet — or does the suite mock the provider?
+[YOUR OBSERVATION — verified, reproducible, and yours. Not a claim about their
+code. If you don't have one, don't send this.]
 
-I ask because that's the layer where UI bugs cost users gas (or funds), and
-it's the layer most suites skip. I test exactly this — real MetaMask, real
-chain, assertions read back from the node: {repo}
+[ONE plain question. Give them an easy honest out — "or does it just not come
+up at your end?" — so a no still keeps the conversation alive.]
 
-Worth 20 minutes this week?
-
-André Guerra — Prumada
-Wallet flows, verified on-chain.""",
+André Guerra
+Prumada — wallet flows, verified on-chain""",
 }
 
-SYSTEM_PROMPT = """You draft first-touch outreach for Prumada, a solo Web3 QA
-specialist who tests wallet-driven dApp flows with REAL wallets on REAL chains
-(no mocks). Voice: engineer-to-engineer, specific, zero marketing fluff, no
-flattery. Hard rules: reference the provided signal concretely; one question;
-under 120 words; no links except the provided repo; never claim experience we
-don't have; UK/EU English."""
+SYSTEM_PROMPT = """You draft a FIRST-TOUCH LinkedIn DM or email for André
+Guerra (Prumada), a solo engineer who tests wallet-driven dApp flows with real
+wallets on real chains, no mocks.
+
+HARD RULES — breaking any one of these makes the draft unusable:
+* NEVER invent a technical finding, bug, or claim about the recipient's code or
+  product. If the context gives you no verified observation, emit a clearly
+  marked [OBSERVATION NEEDED] placeholder instead. Fabricating a finding is the
+  worst possible failure here — it has already cost a public retraction once.
+* No pricing, no rates, no packages, no figures.
+* No links of any kind.
+* No meeting or call request. Not "worth 20 minutes", not "open to a chat".
+* Never state that you are not selling. Announcing it is what selling sounds
+  like.
+
+VOICE — a message to a peer, not to a prospect:
+* Open warm and short: "Hey <name>, hope things are good." Then get to it.
+* Never open with the name followed by a dash.
+* Contractions always. Write it the way you would say it out loud.
+* Uneven rhythm is good. Fragments are fine. Three short paragraphs maximum.
+* Use the idiom engineers actually use. No marketing register at all.
+* Admit what you do not know, casually: "I can't tell yet whether..."
+* Exactly ONE question, plainly asked. Never an either/or pair — those read as
+  leading and imply the recipient's work is deficient.
+* Give them an easy honest out, e.g. "or does it just not come up for you?"
+* Warm, not matey. No exclamation stacking, no emoji, no "quick one for ya".
+
+Under 120 words. UK/EU English."""
 
 
 def template_draft(channel: str, company: dict, signal: dict | None) -> str:

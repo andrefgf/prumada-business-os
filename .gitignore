@@ -46,3 +46,5 @@ automation/**/*.db
 *.log
 
 # --- 
+# Weekly plans name real leads and contacts — never publish.
+WEEK_*.md

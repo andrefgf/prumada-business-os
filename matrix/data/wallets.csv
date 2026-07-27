@@ -1,5 +1,6 @@
 wallet,rdns_eip6963,legacy_window_ethereum_flag,announced,source_date
-MetaMask,io.metamask,isMetaMask=true,synchronous,2026-07-21
-OneKey,so.onekey.app.wallet,isMetaMask=true AND isOneKey=true,synchronous,2026-07-21
-Phantom,app.phantom,(injects aggressively),synchronous,2026-07-21
-Brave Wallet,com.brave.wallet,isBraveWallet=true,synchronous,2026-07-21
+MetaMask,io.metamask,isMetaMask=true,synchronous,2026-07-26
+Rabby,io.rabby,"isRabby=true AND isMetaMask=true — owns the legacy slot on 2026-07-26",synchronous,2026-07-26
+OneKey,so.onekey.app.wallet,"isMetaMask=true AND isOneKey=true — owned the legacy slot on 2026-07-21, displaced by Rabby by 2026-07-26",synchronous,2026-07-26
+Phantom,app.phantom,(injects aggressively),synchronous,2026-07-26
+Brave Wallet,com.brave.wallet,isBraveWallet=true,synchronous,2026-07-26
