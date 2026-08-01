@@ -74,6 +74,8 @@ const walletTable = `
       <td class="mono">${esc(w.legacy_window_ethereum_flag)}</td><td>${esc(w.announced)}</td></tr>`).join('')}</tbody>
   </table>`
 
+const REPO = 'https://github.com/andrefgf/prumada-business-os/blob/main/matrix'
+
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wallet Compatibility Matrix — Prumada</title>
@@ -95,6 +97,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <h1>Wallet Compatibility Matrix</h1>
 <p class="lede">Which wallets actually work with which dApps — tested with real wallets, no mocks. Every measured cell links to the CI run that produced it, and hovering a cell shows the chain, the date and what was asserted. Vendors get right of reply before publication.</p>
 <p class="count"><strong>${results.length}</strong> cells planned · ${counts.pass || 0} pass · ${counts.fail || 0} fail · ${counts.pending || 0} pending · <strong>not yet published</strong></p>
+<p class="lede"><a href="${REPO}/METHODOLOGY.md">How a cell is measured</a> · <a href="${REPO}/flows.md">What each flow asserts</a> · <a href="${REPO}/DISCLOSURE.md">Right of reply &amp; disclosure log</a></p>
 
 <h2>Wallet identity reference &nbsp;<span class="lede" style="font-weight:400">— verified 2026-07-26, five extensions installed together</span></h2>
 <p class="lede">All five announce synchronously over EIP-6963, each with a distinct, honest <span class="mono">rdns</span>. The legacy <span class="mono">window.ethereum</span> slot tells a different story: on 2026-07-26 it reported <span class="mono">isMetaMask=true</span> <em>and</em> <span class="mono">isRabby=true</span> at once, with no <span class="mono">providers</span> array to disambiguate.</p>
@@ -102,6 +105,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 ${walletTable}
 
 <h2>The grid</h2>
+<p class="lede"><strong>A <span class="mono">fail</span> records an observation, not a diagnosis.</strong> It says a documented assertion did not hold for one dApp + wallet + flow on one date — it does not name a responsible layer. When a flow fails, the wallet, the dApp's connector, and provider identity itself are all live explanations, and telling them apart takes a separate experiment. Cells are published on the observation's evidence; blame is published on the diagnosis's evidence, never on the observation's. See <a href="${REPO}/METHODOLOGY.md#4-measurement-precedes-attribution">§4</a>.</p>
 <div class="legend"><span>✓ pass</span><span>✕ fail</span><span>‖ blocked</span><span>· pending</span></div>
 ${grids}
 
