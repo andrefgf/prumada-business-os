@@ -61,6 +61,8 @@ So attribution requires a **separate narrowing experiment**, designed to disting
 
 Concretely: a cell may read *"wallet authorised `0x…` on the expected chain; dApp rendered no account"* long before anyone is entitled to write *"wallet X does not emit connect events."*
 
+The procedure for the narrowing experiment itself — the ordering rule, the probes that killed each explanation the first time we ran it, and the failure modes we hit while doing so — is written up in [NARROWING.md](./NARROWING.md).
+
 ## 5. Environment is part of the result
 
 Every recorded cell carries the CI run that produced it. From that run you can read the wallet version, the extension build, the chain, the commit of the harness, and the full log. A verdict with no run link is not a verdict.
