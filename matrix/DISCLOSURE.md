@@ -72,7 +72,25 @@ Every notification sent, and its outcome. Appended to, never rewritten.
 
   This is what the policy is for. Under a "publish first, correct later" model, a vendor would have spent a week answering for a defect that was ours.
 
-**Currently in narrowing, not yet notified:**
+**Withdrawn before notification — 2026-08-03:**
+
+- **The Aave network-switch finding.** Prepared for filing, disclosure date set,
+  reproduction script published — and withdrawn on the evening it was due to go
+  out. The central claim (*"no error, no retry affordance, no recovery short of a
+  reload"*) was disproved by a screenshot that had been in the output directory
+  since the first run. The interface does show an error and does offer a retry.
+
+  Two facts survive and neither is a defect: the Base Sepolia market requests a
+  switch to Avalanche Fuji, and declining it ends the wagmi connection. Being
+  returned to a disconnected state with a retry button, after cancelling a
+  connection request, is defensible behaviour.
+
+  Full account in [`METHODOLOGY.md` §7](./METHODOLOGY.md#7-harness-bugs-are-published-too).
+
+  **Nobody was notified, so nobody had to answer for it.** That is what the gap
+  between being certain and being public is for.
+
+**Previously in narrowing (now closed by the above):**
 
 - **Aave requests a switch to Avalanche Fuji (chain 43113) while displaying the Base Sepolia market.** Reproduced across runs; the add-chain dialog's own fields were captured verbatim. Two consequences follow, and the second is the more interesting one:
   1. Comply, and the wallet ends up on a network the user did not select.

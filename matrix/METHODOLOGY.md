@@ -101,6 +101,44 @@ Every finding below was, at some point, on its way to being reported as a wallet
 
   This one is the most instructive of the set, because nothing failed. No test went red, no log said anything was wrong, and the number in the note was even *correct*. It was the **label** that was false. A measurement that is right by luck and described wrong is indistinguishable from a sound one until the luck runs out — which is an argument for stating your method publicly in enough detail that your own code can be caught contradicting it.
 
+### The one that got closest to a vendor's inbox
+
+**A finding was withdrawn minutes before it was filed, because the evidence
+disproving it had been sitting in the output directory since the first run.**
+
+The claim was that a dApp, on declining a network-switch prompt, destroyed the
+connection and left the user with *"no error, no retry affordance, and no recovery
+short of a page reload."* It reproduced on a clean profile. It reproduced on the
+live deployment the same morning. The environment was documented, the repro script
+was published, the disclosure date was set, and the notification was written.
+
+The screenshot showed the dApp displaying **"Request Cancelled — you cancelled the
+request, click above to try again"**, with the connect button restored.
+
+The instrument had checked one thing: whether an account chip was visible. It
+wasn't, and that was true. From that single true fact, a much wider claim about
+the entire interface state was written — no error, no banner, no retry, no
+recovery — and none of it was ever measured. A screenshot was captured on every
+run. Nobody opened one.
+
+Three things follow:
+
+1. **An absence proves the absence of the thing you looked for, and nothing else.**
+   "No account chip" is not "no error message". Every additional clause is a new
+   claim needing its own evidence.
+2. **Automated checks narrow attention.** A programmatic assertion answers exactly
+   the question asked, which makes it easy to stop asking others. The screenshot
+   existed *because* someone anticipated this; it was ignored anyway, seven runs
+   running.
+3. **The strongest-feeling findings deserve the most scepticism.** This one had
+   clean reproductions, a fresh profile, a live-deployment confirmation and
+   verbatim dialog captures. All of that was real. None of it touched the sentence
+   that was actually wrong.
+
+The 10-working-day disclosure window is often described as protecting the vendor.
+It also protects us: it creates a gap between *being certain* and *being public*,
+and this finding died in that gap rather than in a stranger's issue tracker.
+
 ### The retraction this section was built for
 
 **A published `fail` cell was withdrawn because the harness was not measuring both wallets the same way.**
