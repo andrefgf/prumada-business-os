@@ -43,17 +43,34 @@ def fit_score(c: dict) -> int:
     return min(s, 50)
 
 
-def signal_score(company: str, signals: list[dict]) -> tuple[int, str, str]:
-    total, last_detail, last_date = 0.0, "", ""
+def signal_score(company: str, signals: list[dict]) -> tuple[int, dict | None]:
+    """Score, plus the most recent signal ITSELF — not a 60-char summary of it.
+
+    This used to return `f'{signal_type}: {detail[:60]}'` and nothing else. That
+    one line cost a day's work on 2026-08-04.
+
+    `github-monitor` records `verified: "no"` on every signal it emits, with the
+    comment *"Never 'yes' from automation. A human opens the diff first."* It also
+    records the changed file `paths` and an inferred `platform`, specifically so
+    nobody mistakes a contracts commit for a signing flow.
+
+    All three were dropped here. What reached `companies.csv` was a bare string
+    that read like an established fact, and it was trusted as one — four of the
+    top seven "wallet_pr" signals turned out to be a ZK-proof repo, deployment
+    tooling, a contracts payout change and a docs edit. The classifier was never
+    the problem. The honesty flag was, because it was discarded on the way out.
+
+    Return the whole signal and let the caller decide what to keep.
+    """
+    total, last = 0.0, None
     for sig in signals:
         if sig["company"] != company:
             continue
         pts, decay = SIGNAL_POINTS.get(sig["signal_type"], (5, 5))
-        val = max(0.0, pts - decay * weeks_since(sig["date"]))
-        total += val
-        if sig["date"] >= last_date:
-            last_date, last_detail = sig["date"], f'{sig["signal_type"]}: {sig["detail"][:60]}'
-    return min(int(round(total)), 50), last_detail, last_date
+        total += max(0.0, pts - decay * weeks_since(sig["date"]))
+        if last is None or sig["date"] >= last["date"]:
+            last = sig
+    return min(int(round(total)), 50), last
 
 
 ACQUIRED_MARKERS = ("acquired", "acqui-hire", "absorbed by")
@@ -125,14 +142,30 @@ def main() -> None:
             c["band"] = "dq"
             continue
         f = fit_score(c)
-        s, detail, sdate = signal_score(c["company"], signals)
+        s, last = signal_score(c["company"], signals)
         e, why = event_score(c)
         c["fit_score"], c["signal_score"] = str(f), str(s)
         c["event_score"], c["event_reason"] = str(e), why
         c["total_score"] = str(f + s + e)
         c["band"] = band(f + s + e)
-        if detail:
-            c["last_signal"], c["last_signal_date"] = detail, sdate
+
+        if last:
+            sdate = last["date"]
+            # A NEW signal invalidates any human verdict on the OLD one. Clearing
+            # it is the point: a stale "yes, this is wallet-layer" attached to a
+            # different commit is exactly the kind of quiet wrongness that does
+            # not announce itself.
+            if (c.get("last_signal_date") or "") != sdate:
+                c["signal_is_wallet_layer"] = ""
+
+            c["last_signal"] = f'{last["signal_type"]}: {last["detail"][:60]}'
+            c["last_signal_date"] = sdate
+            # Carried through, not discarded. The monitor never claims a signal is
+            # verified; the CRM must not imply otherwise.
+            c["last_signal_verified"] = last.get("verified", "no")
+            c["last_signal_paths"] = last.get("paths", "")
+            c["last_signal_platform"] = last.get("platform", "")
+            c["last_signal_url"] = last.get("url", "")
 
     write_companies(companies)
 

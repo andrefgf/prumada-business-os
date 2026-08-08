@@ -31,7 +31,11 @@ Three packages. Fixed scope, fixed price, clear deliverable. Custom work only ab
 
 > **If we don't find something that changes what you ship, you don't pay.**
 
-Not a discount and not desperation — a calculated bet on a hit rate that is currently 4 out of 4. Every codebase examined in the first week of prospecting had a real, demonstrable gap in wallet-layer coverage.
+Not a discount and not desperation. **There is no hit rate to quote — no engagement has been delivered yet, and that is precisely why the guarantee exists.**
+
+What *can* be checked, by anyone, is narrower and more useful. Every prospect codebase examined so far has a **publicly visible gap in wallet-layer coverage**: a mocked EOA provider standing in for a wallet, a Safe-over-WalletConnect branch covered by fixtures only, a faked relay substituted because the real one is too flaky to test against. Those are deliberate engineering trades with stated reasons — **not defects**, and calling them defects would be wrong. The bet is that a real wallet driving the real frontend finds something on the far side of that boundary. It is a bet, and it is priced as one.
+
+> **Correction, 2026-08-08.** An earlier version of this paragraph claimed "a hit rate that is currently 4 out of 4". That number was withdrawn: one of the findings behind it had itself been retracted before it was ever filed (`matrix/METHODOLOGY.md` §7, *"The one that got closest to a vendor's inbox"*), so the figure was wrong in the document describing what we sell. A project that publishes its own retractions cannot carry an unbacked number two files away. If a hit rate is ever quoted again it will name the engagements it counts.
 
 It exists because the obstacle to a first sale is never the price. It is that nobody has bought before and there is no reference to point at. The guarantee removes the buyer's entire risk, and the resulting case study is worth more than the fee.
 

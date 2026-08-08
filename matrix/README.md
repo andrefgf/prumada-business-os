@@ -13,7 +13,12 @@ Public record of which wallets work with which dApps, for which flows — tested
 
 Deliberately narrow. An earlier plan had 80 cells across five dApps; it was cut, because 80 pending cells is a promise and 16 recorded ones are a result. The scope widens once a column is complete, not before.
 
-**Recorded: 8 of 16.**
+**7 measured · 1 blocked · 8 pending.**
+
+*This used to read "Recorded: 8 of 16", which counted the blocked cell as a result.
+By this matrix's own definition `blocked` means **we could not measure it** — the
+opposite of a result — and a document this insistent about the difference should
+not blur it in its own summary line. Corrected 2026-08-08.*
 
 | wallet | connect | sign | reconnect | reject |
 |---|---|---|---|---|
